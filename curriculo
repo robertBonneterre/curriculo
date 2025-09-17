@@ -1,0 +1,90 @@
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib import colors
+from reportlab.lib.units import cm
+
+# Arquivo de saída
+doc = SimpleDocTemplate("Curriculo_Administracao_Moderno.pdf", pagesize=A4,
+                        rightMargin=20, leftMargin=20, topMargin=20, bottomMargin=20)
+
+# Estilos
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle(name="NameStyle", fontSize=18, leading=22, spaceAfter=10,
+                          alignment=1, fontName="Helvetica-Bold", textColor=colors.HexColor("#0B3954")))
+styles.add(ParagraphStyle(name="HeaderStyle", fontSize=12, leading=14, spaceAfter=6,
+                          textColor=colors.HexColor("#0B3954"), fontName="Helvetica-Bold"))
+styles.add(ParagraphStyle(name="Body", fontSize=9, leading=12, spaceAfter=4))
+
+story = []
+
+# Cabeçalho
+story.append(Paragraph("Seu Nome Completo", styles["NameStyle"]))
+story.append(Paragraph("📞 Telefone | 📧 E-mail | 🌐 LinkedIn | 📍 Cidade/UF", styles["Body"]))
+story.append(Spacer(1, 12))
+
+# Coluna 1 - Competências + Cursos
+col1 = []
+col1.append(Paragraph("Principais Competências", styles["HeaderStyle"]))
+competencias = [
+    "✔ Planejamento estratégico e gestão orçamentária",
+    "✔ Análise de indicadores (KPI, ROI, EBITDA)",
+    "✔ Liderança de equipes multidisciplinares",
+    "✔ Negociação com fornecedores",
+    "✔ Otimização de processos (Lean, Six Sigma)",
+    "✔ Gestão de projetos (PMBOK, Scrum)",
+    "✔ Power BI, Excel avançado, ERP (SAP, TOTVS)",
+]
+for comp in competencias:
+    col1.append(Paragraph(comp, styles["Body"]))
+col1.append(Spacer(1, 10))
+
+col1.append(Paragraph("Certificações & Cursos", styles["HeaderStyle"]))
+certs = [
+    "📌 PMP® / Gestão de Projetos – PMI",
+    "📌 Lean Six Sigma Green Belt",
+    "📌 Power BI para Negócios",
+    "📌 Excel Avançado com VBA",
+    "📌 Compliance e Governança Corporativa",
+]
+for c in certs:
+    col1.append(Paragraph(c, styles["Body"]))
+
+# Coluna 2 - Resumo + Experiência + Resultados
+col2 = []
+col2.append(Paragraph("Resumo Profissional", styles["HeaderStyle"]))
+col2.append(Paragraph("Administrador com [X] anos de experiência em gestão empresarial, planejamento estratégico e liderança de equipes. Histórico consistente em aumento de eficiência operacional, redução de custos e fortalecimento da rentabilidade.", styles["Body"]))
+col2.append(Spacer(1, 10))
+
+col2.append(Paragraph("Experiência Profissional", styles["HeaderStyle"]))
+experiencias = [
+    "<b>Administrador – [Empresa X] | [Ano – Ano]</b><br/>• Reduziu custos em [X]% e aumentou eficiência em [X]%<br/>• Implementou KPIs estratégicos<br/>• Liderou equipe de [X] colaboradores",
+    "<b>Analista Administrativo – [Empresa Y] | [Ano – Ano]</b><br/>• Implantou relatórios em Power BI<br/>• Negociação de fornecedores gerando economia de R$ [X] mil<br/>• Garantiu 100% conformidade em auditorias",
+]
+for e in experiencias:
+    col2.append(Paragraph(e, styles["Body"]))
+col2.append(Spacer(1, 10))
+
+col2.append(Paragraph("Resultados que se destacam", styles["HeaderStyle"]))
+resultados = [
+    "🏆 Redução de custos em até [X]%",
+    "🏆 Aumento de [X]% na rentabilidade",
+    "🏆 Gestão de equipes de até [X] pessoas",
+    "🏆 Dashboards aceleraram decisões em [X]%",
+]
+for r in resultados:
+    col2.append(Paragraph(r, styles["Body"]))
+
+# Montagem em duas colunas
+data = [[col1, col2]]
+table = Table(data, colWidths=[7*cm, 9*cm])
+table.setStyle(TableStyle([
+    ("VALIGN", (0,0), (-1,-1), "TOP"),
+    ("LEFTPADDING", (0,0), (-1,-1), 6),
+    ("RIGHTPADDING", (0,0), (-1,-1), 6),
+]))
+story.append(table)
+
+# Gerar PDF
+doc.build(story)
+print("✅ Currículo gerado com sucesso!")
